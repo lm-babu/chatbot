@@ -1,0 +1,25 @@
+# FastAPI
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# LangChain
+langchain==0.3.13
+langchain-community==0.3.13
+langchain-openai==0.2.10
+langchain-text-splitters==0.3.3
+langchain-core==0.3.28
+
+# Document loading & splitting
+pypdf==5.1.0
+
+# Vector store
+chromadb>=0.5.0,<0.6
+faiss-cpu==1.9.0
+openai==1.57.2
+numpy>=1.24.0
+
+# Utilities
+python-dotenv==1.0.1
+python-multipart==0.0.18
+pydantic==2.10.3
+pydantic-settings==2.6.1
