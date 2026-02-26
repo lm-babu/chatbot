@@ -1,0 +1,40 @@
+# --- Do not commit these ---
+
+# Secrets (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ChromaDB / vector stores (rebuilt via ingestion)
+backend/chroma_book_db/
+backend/chroma_vacation_db/
+backend/vectorstore/
+
+# Backend uploads / local data
+backend/uploads/
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+tmp/
+out-tsc/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs / misc
+*.log
+coverage/
+*.md
