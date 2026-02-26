@@ -1,0 +1,20 @@
+<div class="input-wrap">
+  <textarea
+    #textarea
+    [(ngModel)]="value"
+    (keydown)="onKeydown($event)"
+    (input)="adjustHeight()"
+    placeholder="Message CBA ChatAssistant..."
+    rows="1"
+    [disabled]="disabled()"
+  ></textarea>
+  <button
+    mat-icon-button
+    type="button"
+    (click)="send()"
+    [disabled]="isEmpty || disabled()"
+    aria-label="Send message"
+  >
+    <mat-icon>send</mat-icon>
+  </button>
+</div>

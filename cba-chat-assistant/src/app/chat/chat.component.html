@@ -1,0 +1,28 @@
+<div class="chat-panel">
+  <div class="messages" #messagesContainer>
+    @if (messages.length === 0 && !loading()) {
+      <div class="welcome" aria-live="polite">
+        <mat-icon class="welcome-icon">flight</mat-icon>
+        <h2>CBA ChatAssistant</h2>
+        <p>Start a new chat from the sidebar or type a message below.</p>
+      </div>
+    }
+    @for (msg of messages; track msg.id) {
+      <app-message [message]="msg" />
+    }
+    @if (loading()) {
+      <div class="message assistant">
+        <div class="bubble">
+          <app-typing-indicator />
+        </div>
+      </div>
+    }
+    <div #messagesEnd class="messages-end"></div>
+  </div>
+  <div class="input-area">
+    <app-chat-input
+      [disabled]="loading()"
+      (sendMessage)="onSend($event)"
+    />
+  </div>
+</div>

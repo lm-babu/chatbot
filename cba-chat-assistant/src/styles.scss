@@ -1,0 +1,70 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.m2-define-palette(mat.$m2-indigo-palette);
+$accent: mat.m2-define-palette(mat.$m2-blue-palette);
+$theme: mat.m2-define-light-theme($primary, $accent);
+
+@include mat.all-component-themes($theme);
+
+/* Global theme variables – applied via data-theme on html */
+html {
+  --navbar-bg: #ffffff;
+  --navbar-text: #1a1a1a;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #1a1a1a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-hover: rgba(0, 0, 0, 0.06);
+  --sidebar-active: rgba(25, 118, 210, 0.12);
+  --chat-bg: #f7f7f8;
+  --accent-color: #1976d2;
+  --user-bubble-bg: #1976d2;
+  --user-bubble-text: #ffffff;
+  --assistant-bubble-bg: rgba(0, 0, 0, 0.05);
+  --assistant-bubble-text: #1a1a1a;
+  --input-area-bg: #ffffff;
+  --input-text: #1a1a1a;
+  --input-placeholder: #6e6e80;
+  --input-border: #e5e5e5;
+}
+
+html[data-theme='dark'] {
+  --navbar-bg: #202123;
+  --navbar-text: #ececec;
+  --sidebar-bg: #202123;
+  --sidebar-text: #ececec;
+  --sidebar-border: #343541;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-active: rgba(79, 163, 255, 0.15);
+  --chat-bg: #343541;
+  --accent-color: #4fa3ff;
+  --user-bubble-bg: #4fa3ff;
+  --user-bubble-text: #ffffff;
+  --assistant-bubble-bg: rgba(255, 255, 255, 0.06);
+  --assistant-bubble-text: #ececec;
+  --input-area-bg: #40414f;
+  --input-text: #ececec;
+  --input-placeholder: #8e8ea0;
+  --input-border: #565869;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--chat-bg);
+  color: var(--navbar-text);
+}

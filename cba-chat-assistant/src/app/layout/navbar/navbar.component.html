@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="navbar-left">
+    <button mat-icon-button (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
+      <mat-icon>{{ sidebarOpen() ? 'menu_open' : 'menu' }}</mat-icon>
+    </button>
+    <mat-icon class="flight-icon" fontIcon="flight" aria-hidden="true"></mat-icon>
+    <span class="title">CBA ChatAssistant</span>
+  </div>
+  <div class="navbar-right">
+    <button mat-icon-button (click)="openSettings()" aria-label="LLM settings / API key">
+      <mat-icon>key</mat-icon>
+    </button>
+    <button mat-icon-button (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+      <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+  </div>
+</header>

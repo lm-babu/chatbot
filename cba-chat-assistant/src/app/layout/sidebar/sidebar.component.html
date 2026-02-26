@@ -1,0 +1,24 @@
+<aside class="sidebar">
+  <button mat-stroked-button class="new-chat-btn" (click)="newChat()">
+    <mat-icon>add</mat-icon>
+    New Chat
+  </button>
+  <nav class="chat-list" aria-label="Chat history">
+    @for (session of chat.sessions(); track session.id) {
+      <button
+        class="chat-item"
+        [class.active]="chat.activeSessionId() === session.id"
+        (click)="selectSession(session.id)"
+      >
+        <mat-icon class="chat-icon">chat_bubble_outline</mat-icon>
+        <span class="chat-title">{{ session.title }}</span>
+      </button>
+    }
+  </nav>
+  @if (chat.hasSessions()) {
+    <button mat-button class="clear-btn" (click)="clearHistory()">
+      <mat-icon>delete_sweep</mat-icon>
+      Clear history
+    </button>
+  }
+</aside>

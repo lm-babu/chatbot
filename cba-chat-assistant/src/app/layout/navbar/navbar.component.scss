@@ -1,0 +1,49 @@
+.navbar {
+  height: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  background: var(--navbar-bg);
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .flight-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      color: var(--accent-color, #4fa3ff);
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: 0.02em;
+      color: var(--navbar-text);
+    }
+  }
+
+  .navbar-right {
+    mat-icon {
+      color: var(--navbar-text);
+    }
+  }
+}
+
+:host-context([data-theme='dark']) .navbar {
+  .flight-icon {
+    color: #4fa3ff;
+  }
+}
+
+:host-context([data-theme='light']) .navbar {
+  .flight-icon {
+    color: #1976d2;
+  }
+}

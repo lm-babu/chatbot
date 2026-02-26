@@ -1,0 +1,9 @@
+<div class="app-layout">
+  <app-navbar [sidebarOpen]="sidebarOpen()" (toggleSidebar)="toggleSidebar()" />
+  <div class="main">
+    @if (sidebarOpen()) {
+      <app-sidebar />
+    }
+    <app-chat [class.chat-fullscreen]="!sidebarOpen()" />
+  </div>
+</div>

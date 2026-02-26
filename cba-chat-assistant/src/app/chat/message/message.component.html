@@ -1,0 +1,6 @@
+@let msg = message();
+<div class="message" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+  <div class="bubble">
+    <span class="content">{{ msg.content }}</span>
+  </div>
+</div>
